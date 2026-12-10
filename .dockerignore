@@ -1,9 +1,14 @@
 .cache
+.astro
 .DS_Store
+.git
+.opencode
 .sass-cache
 build/
 .bundle
+dist/
 node_modules
+test-results/
 .env*
 
 .editorconfig

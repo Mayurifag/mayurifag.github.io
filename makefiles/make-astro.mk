@@ -20,7 +20,8 @@ remove:
 	@bun remove $(ARGS)
 
 update-deps:
-	@bun update --latest
+	@bun update --latest '!typescript'
+	@bun update typescript
 
 test: build
 	@bun run test:e2e

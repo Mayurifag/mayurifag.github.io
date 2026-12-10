@@ -2,6 +2,7 @@
   "name": "mayurifag.github.io",
   "type": "module",
   "version": "0.0.1",
+  "packageManager": "bun@1.4.5",
   "scripts": {
     "dev": "astro dev",
     "start": "astro dev",
@@ -13,15 +14,15 @@
     "lint:scss:fix": "stylelint \"src/**/*.scss\" --fix"
   },
   "dependencies": {
-    "@astrojs/check": "^0.9.10",
-    "astro": "^7.2.0",
-    "astro-compress": "^2.4.3",
-    "sass": "^1.102.0",
+    "@astrojs/check": "^0.9.12",
+    "astro": "^7.4.14",
+    "astro-compress": "^2.4.4",
+    "sass": "^1.109.0",
     "typescript": "^6.0.3"
   },
   "devDependencies": {
-    "@playwright/test": "^1.62.1",
-    "stylelint": "^17.14.1",
-    "stylelint-config-standard-scss": "^17.0.0"
+    "@playwright/test": "^1.65.2",
+    "stylelint": "^18.2.0",
+    "stylelint-config-standard-scss": "^18.0.0"
   }
 }
