@@ -2,21 +2,18 @@
 name: Quality checks
 
 "on":
-  push:
-    branches:
-      - source
   pull_request:
-  # Allows you to run this workflow manually from the Actions tab
   workflow_dispatch:
+  workflow_call:
+    inputs:
+      upload-pages:
+        type: boolean
 
 permissions:
   contents: read
 
-env:
-  ASTRO_TELEMETRY_DISABLED: '1'
-
 jobs:
-  editorconfig:
+  lint:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -24,65 +21,29 @@ jobs:
         with:
           version: v4.0.2
       - run: editorconfig-checker
-
-  markdown-lint:
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - run: yamllint .
       - uses: DavidAnson/markdownlint-cli2-action@3ce8f712b5d8f31acd8e201be6d97e3d2bb23eb7 # v25.1.0
         with:
           globs: '**/*.md'
 
-  yaml-lint:
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-
-      - name: Set up Python
-        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
-        with:
-          python-version: '3.15.3'
-          cache: pip
-          cache-dependency-path: .github/requirements-yamllint.txt
-
-      - name: Install yamllint
-        run: python -m pip install -r .github/requirements-yamllint.txt
-
-      - name: Run yamllint
-        run: yamllint --config-file .yamllint.yml .
-
   application:
     runs-on: ubuntu-latest
+    env:
+      ASTRO_TELEMETRY_DISABLED: '1'
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Set up Node
-        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version-file: .node-version
-      - name: Setup Bun
-        uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
         with:
           bun-version-file: package.json
-      - name: Cache Bun dependencies
-        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+      - run: bun install --frozen-lockfile
+      - run: bun run lint:scss
+      - run: bunx playwright install --with-deps --only-shell chromium
+      - run: make test
+      - if: inputs.upload-pages
+        uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5
         with:
-          path: ~/.bun/install/cache
-          key: ${{ runner.os }}-bun-${{ hashFiles('**/bun.lock') }}
-      - name: Install dependencies
-        run: bun install --frozen-lockfile
-      - name: Build site
-        run: bun run build
-      - name: Lint SCSS
-        run: bun run lint:scss
-      - name: Cache Playwright browsers
-        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
-        with:
-          path: ~/.cache/ms-playwright
-          key: ${{ runner.os }}-playwright-${{ hashFiles('**/bun.lock') }}
-      - name: Install Playwright browser
-        run: bunx playwright install --with-deps chromium
-      - name: Run E2E tests
-        run: bun run test:e2e
+          path: dist
+          include-hidden-files: true
