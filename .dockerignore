@@ -1,7 +1,6 @@
 *
 !package.json
 !bun.lock
-!astro.config.mjs
 !tsconfig.json
 !playwright.config.ts
 !tests/

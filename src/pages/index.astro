@@ -1,24 +1,34 @@
 ---
-import Layout from "../layouts/Layout.astro";
+import "../styles/global.css";
+
+const name = "Vladislav Ponomarev";
 ---
 
-<Layout title="‎ ">
-	<p>Hey there 👋</p>
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width" />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<title>{name}</title>
+	</head>
+	<body>
+		<main>
+			<p>Hey there 👋</p>
 
-	<p>
-		This domain hosts <a
-			href="https://github.com/Mayurifag/mayurifag.ru/blob/main/README.md#vps-applications"
-			>some services</a
-		>.
-	</p>
+			<p>
+				This domain hosts <a
+					href="https://github.com/Mayurifag/mayurifag.ru/blob/main/README.md#vps-applications"
+					>some services</a
+				>.
+			</p>
 
-	<p>
-		I've removed contacts from this page, — you likely can't afford to hire me
-		anyway.
-	</p>
+			<p>
+				I've removed contacts from this page, — you likely can't afford to hire me
+				anyway.
+			</p>
 
-	<p>
-		<span class="console">&gt;</span><b> Vladislav Ponomarev</b>
-		<span class="console blink"> _</span>
-	</p>
-</Layout>
+			<h1>{name}</h1>
+		</main>
+	</body>
+</html>

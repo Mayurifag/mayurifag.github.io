@@ -10,19 +10,19 @@
     "preview": "astro preview",
     "astro": "astro",
     "test:e2e": "playwright test",
-    "lint:scss": "stylelint \"src/**/*.scss\"",
-    "lint:scss:fix": "stylelint \"src/**/*.scss\" --fix"
+    "lint:css": "stylelint \"src/**/*.css\"",
+    "lint:css:fix": "stylelint \"src/**/*.css\" --fix"
   },
   "dependencies": {
     "@astrojs/check": "^0.9.12",
+    "@fontsource/pt-mono": "^5.3.1",
     "astro": "^7.5.1",
-    "astro-compress": "^2.4.4",
-    "sass": "^1.109.0",
     "typescript": "^6.0.3"
   },
   "devDependencies": {
     "@playwright/test": "^1.66.0",
+    "@types/node": "^26.6.11",
     "stylelint": "^18.2.0",
-    "stylelint-config-standard-scss": "^18.0.0"
+    "stylelint-config-standard": "^41.1.0"
   }
 }

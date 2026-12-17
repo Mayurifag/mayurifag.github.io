@@ -1,3 +1,10 @@
 {
+  "files.associations": {
+    "*.astro": "astro"
+  },
+  "files.exclude": {
+    "node_modules": true,
+    "dist": true
+  },
   "yaml.format.bracketSpacing": false
 }

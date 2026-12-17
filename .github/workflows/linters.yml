@@ -39,7 +39,7 @@ jobs:
         with:
           bun-version-file: package.json
       - run: bun install --frozen-lockfile
-      - run: bun run lint:scss
+      - run: bun run lint:css
       - run: bunx playwright install --with-deps --only-shell chromium
       - run: make test
       - if: inputs.upload-pages

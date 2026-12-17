@@ -9,9 +9,7 @@ name: Deploy to GitHub Pages
 permissions:
   contents: read
 
-concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
+concurrency: ${{ github.workflow }}
 
 jobs:
   checks:
@@ -64,8 +62,21 @@ jobs:
             mayurifag/mayurifag.github.io:${{ github.sha }}
             ghcr.io/mayurifag/mayurifag.github.io:latest
             ghcr.io/mayurifag/mayurifag.github.io:${{ github.sha }}
+      - name: Read Watchtower targets
+        id: watchtower
+        shell: bash
+        env:
+          TARGETS: ${{ secrets.WATCHTOWER_TARGETS }}
+        run: |
+          if [[ -z "$TARGETS" ]]; then exit 0; fi
+          mapfile -t pair <<< "$TARGETS"
+          if [[ ${#pair[@]} != 2 || -z ${pair[0]} || -z ${pair[1]} || "$TARGETS" == *$'\r'* ]]; then
+            echo "::error::Invalid Watchtower targets"
+            exit 1
+          fi
+          printf 'urls=%s\ntokens=%s\n' "${pair[0]}" "${pair[1]}" >> "$GITHUB_OUTPUT"
       - name: Trigger deploy
         uses: Mayurifag/multiple-watchtowers-update-action@6a98d6c7f807abecc82a358bb69978157077fee4 # 1.0.1
         with:
-          watchtower-urls: ${{ secrets.WATCHTOWER_URLS }}
-          watchtower-tokens: ${{ secrets.WATCHTOWER_TOKENS }}
+          watchtower-urls: ${{ steps.watchtower.outputs.urls || secrets.WATCHTOWER_URLS }}
+          watchtower-tokens: ${{ steps.watchtower.outputs.tokens || secrets.WATCHTOWER_TOKENS }}

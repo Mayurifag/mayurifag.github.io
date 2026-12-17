@@ -3,7 +3,7 @@ import { defineConfig, devices } from "@playwright/test";
 export default defineConfig({
   testDir: "./tests",
   use: {
-    baseURL: "http://localhost:4321",
+    baseURL: process.env.ASTRO_URL,
   },
   projects: [
     {
@@ -12,12 +12,7 @@ export default defineConfig({
     },
   ],
   webServer: {
-    command: "bunx --bun astro preview",
-    env: {
-      ASTRO_PREVIEW_BACKGROUND: "1",
-    },
-    url: "http://localhost:4321",
-    reuseExistingServer: !process.env.CI,
-    timeout: 120 * 1000,
+    command: "bunx --bun astro preview --host 127.0.0.1 --port 0 --ignore-lock",
+    wait: { stdout: /(?<astro_url>http:\/\/127\.0\.0\.1:\d+)/ },
   },
 });
