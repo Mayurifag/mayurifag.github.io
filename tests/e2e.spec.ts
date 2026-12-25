@@ -6,9 +6,9 @@ test("the homepage identifies its owner and links to the services list", async (
   const response = await page.goto("/");
   expect(response?.status()).toBe(200);
   await expect(page.getByRole("main")).toContainText("Hey there");
-  await expect(page).toHaveTitle("Vladislav Ponomarev");
+  await expect(page).toHaveTitle("Mayurifag");
   await expect(
-    page.getByRole("heading", { name: "Vladislav Ponomarev", exact: true }),
+    page.getByRole("heading", { name: "Mayurifag", exact: true }),
   ).toBeVisible();
   const services = page.getByRole("link", { name: "some services" });
   await expect(services).toHaveAttribute(
